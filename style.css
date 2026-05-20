@@ -1,0 +1,607 @@
+/* ===========================
+   LIBRARY THEME STYLES
+   =========================== */
+
+:root {
+    --library-dark: #1a3a52;
+    --library-primary: #2d5a7b;
+    --library-accent: #c41e3a;
+    --library-light: #f5f3f0;
+    --library-gold: #d4af37;
+    --text-dark: #2c3e50;
+    --border-light: #e8e4df;
+}
+
+* {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===========================
+   BODY & BACKGROUND
+   =========================== */
+
+body {
+    background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 50%, #1a3a52 100%);
+    color: var(--text-dark);
+}
+
+.library-bg {
+    background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 50%, #1a3a52 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.library-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        url('data:image/svg+xml,%3Csvg width="200" height="200" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3Cpattern id="books" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"%3E%3C!-- Buku 1 --%3E%3Crect x="20" y="30" width="50" height="80" fill="%23d4af37" opacity="0.1" rx="3"/%3E%3Cline x1="30" y1="30" x2="30" y2="110" stroke="%23d4af37" stroke-width="1" opacity="0.15"/%3E%3C!-- Buku 2 --%3E%3Crect x="80" y="50" width="45" height="75" fill="%23c41e3a" opacity="0.08" rx="3"/%3E%3Cline x1="88" y1="50" x2="88" y2="125" stroke="%23c41e3a" stroke-width="1" opacity="0.12"/%3E%3C!-- Buku 3 --%3E%3Crect x="140" y="35" width="40" height="85" fill="%23d4af37" opacity="0.1" rx="3"/%3E%3Cline x1="148" y1="35" x2="148" y2="120" stroke="%23d4af37" stroke-width="1" opacity="0.15"/%3E%3C/pattern%3E%3C/defs%3E%3Crect width="200" height="200" fill="none"/%3E%3Crect width="200" height="200" fill="url(%23books)"/%3E%3C/svg%3E'),
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(196, 30, 58, 0.08) 0%, transparent 50%);
+    background-size: 200px 200px, 100% 100%, 100% 100%;
+    animation: bookFloat 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes bookFloat {
+    0%, 100% {
+        background-position: 0 0, 0 0, 0 0;
+    }
+    50% {
+        background-position: 50px 30px, 0 0, 0 0;
+    }
+}
+
+/* ===========================
+   NAVBAR STYLING
+   =========================== */
+
+.navbar-library {
+    background: linear-gradient(90deg, var(--library-dark) 0%, var(--library-primary) 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 0.75rem 0;
+    border-bottom: 3px solid var(--library-gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-library::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3Cpattern id="navbar-books" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"%3E%3Crect x="10" y="20" width="20" height="40" fill="white" opacity="0.05" rx="2"/%3E%3Crect x="35" y="15" width="18" height="45" fill="white" opacity="0.04" rx="2"/%3E%3Crect x="60" y="25" width="22" height="35" fill="white" opacity="0.05" rx="2"/%3E%3C/pattern%3E%3C/defs%3E%3Crect width="100" height="100" fill="url(%23navbar-books)"/%3E%3C/svg%3E');
+    background-size: 100px 100px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.navbar-library .navbar-brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white !important;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 10;
+}
+
+.navbar-library .navbar-brand i {
+    font-size: 1.3rem;
+    color: var(--library-gold);
+}
+
+/* ===========================
+   HEADER SECTION
+   =========================== */
+
+.library-header {
+    margin-top: 1rem;
+    animation: slideDown 0.6s ease-out;
+    position: relative;
+}
+
+.library-header::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    width: 80px;
+    height: 110px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(196, 30, 58, 0.08) 100%);
+    border-radius: 3px;
+    transform: translateY(-50%) rotate(-15deg);
+    animation: floatLeft 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+.library-header::after {
+    content: '';
+    position: absolute;
+    right: -35px;
+    top: 60%;
+    width: 75px;
+    height: 105px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(196, 30, 58, 0.09) 100%);
+    border-radius: 3px;
+    transform: translateY(-50%) rotate(20deg);
+    animation: floatRight 7s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes floatLeft {
+    0%, 100% {
+        transform: translateY(-50%) rotate(-15deg) translateX(0);
+        opacity: 0.08;
+    }
+    50% {
+        transform: translateY(-50%) rotate(-15deg) translateX(-15px);
+        opacity: 0.15;
+    }
+}
+
+@keyframes floatRight {
+    0%, 100% {
+        transform: translateY(-50%) rotate(20deg) translateX(0);
+        opacity: 0.09;
+    }
+    50% {
+        transform: translateY(-50%) rotate(20deg) translateX(15px);
+        opacity: 0.16;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.icon-circle {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, var(--library-gold) 0%, #e8c547 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.6rem;
+    color: var(--library-dark);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+}
+
+.library-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 0.75rem;
+}
+
+.library-header .lead {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* ===========================
+   FORM CARD
+   =========================== */
+
+.library-card {
+    border: none;
+    border-radius: 12px;
+    background: white;
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.library-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--library-dark) 0%, var(--library-accent) 50%, var(--library-gold) 100%);
+}
+
+.card {
+    position: relative;
+}
+
+/* ===========================
+   FORM ELEMENTS
+   =========================== */
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.2px;
+}
+
+.form-label i {
+    color: var(--library-primary);
+}
+
+.form-control,
+.form-select {
+    border: 2px solid var(--border-light);
+    border-radius: 6px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background-color: #fafaf8;
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--library-primary);
+    background-color: white;
+    box-shadow: 0 0 0 0.2rem rgba(45, 90, 123, 0.15);
+    outline: none;
+}
+
+.form-control-lg,
+.form-select-lg {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+/* ===========================
+   VALIDATION STATES
+   =========================== */
+
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15) !important;
+}
+
+.invalid-feedback {
+    color: #dc3545;
+    font-weight: 500;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.invalid-feedback i {
+    margin-right: 0.3rem;
+}
+
+/* ===========================
+   ALERTS
+   =========================== */
+
+.alert-success {
+    border: 2px solid #28a745;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+    color: #155724;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+}
+
+.alert-success i {
+    color: #28a745;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+
+.btn-library {
+    background: linear-gradient(135deg, var(--library-primary) 0%, var(--library-dark) 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(45, 90, 123, 0.25);
+}
+
+.btn-library:hover {
+    background: linear-gradient(135deg, #234568 0%, #0f2436 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 90, 123, 0.35);
+    color: white;
+}
+
+.btn-library:active {
+    transform: translateY(0);
+}
+
+.btn-outline-secondary {
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--library-light);
+    border-color: var(--library-primary);
+    color: var(--library-primary);
+    transform: translateY(-2px);
+}
+
+.btn-lg {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+}
+
+button i {
+    margin-right: 0.5rem;
+}
+
+/* ===========================
+   MODERN BUTTON STYLING
+   =========================== */
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-modern {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.btn-library.btn-modern {
+    background: linear-gradient(135deg, var(--library-primary) 0%, var(--library-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(45, 90, 123, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-library.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.3s ease;
+}
+
+.btn-library.btn-modern:hover {
+    background: linear-gradient(135deg, #234568 0%, #0f2436 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45, 90, 123, 0.4);
+}
+
+.btn-library.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-library.btn-modern:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(45, 90, 123, 0.2);
+}
+
+.btn-library.btn-modern i {
+    font-size: 1rem;
+}
+
+.btn-outline-modern {
+    background: transparent;
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    position: relative;
+}
+
+.btn-outline-modern::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--library-light);
+    transition: width 0.3s ease;
+    z-index: -1;
+}
+
+.btn-outline-modern:hover {
+    color: var(--library-primary);
+    border-color: var(--library-primary);
+    transform: translateY(-2px);
+}
+
+.btn-outline-modern:hover::after {
+    width: 100%;
+}
+
+.btn-outline-modern:active {
+    transform: translateY(0);
+}
+
+.btn-outline-modern i {
+    font-size: 0.95rem;
+}
+
+/* ===========================
+   TEXT & UTILITIES
+   =========================== */
+
+.text-danger {
+    color: var(--library-accent) !important;
+}
+
+.text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.text-white {
+    color: white !important;
+}
+
+.small {
+    font-size: 0.9rem;
+}
+
+.small i {
+    color: var(--library-gold);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+/* Decorative book elements */
+.library-bg::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    width: 120px;
+    height: 160px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(196, 30, 58, 0.1) 100%);
+    border-radius: 4px;
+    transform: rotate(12deg);
+    animation: floatBook 6s ease-in-out infinite;
+    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+@keyframes floatBook {
+    0%, 100% {
+        transform: rotate(12deg) translateY(0);
+        opacity: 0.12;
+    }
+    50% {
+        transform: rotate(12deg) translateY(-20px);
+        opacity: 0.18;
+    }
+}
+
+.library-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 100px;
+    height: 130px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(196, 30, 58, 0.06) 100%);
+    border-radius: 3px;
+    transform: rotate(-25deg);
+    z-index: -1;
+}
+
+@media (max-width: 576px) {
+    .library-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .library-header .lead {
+        font-size: 0.85rem;
+    }
+
+    .btn-lg {
+        padding: 0.55rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .form-control-lg,
+    .form-select-lg {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    .icon-circle {
+        width: 55px;
+        height: 55px;
+        font-size: 1.4rem;
+    }
+
+    .library-bg::after {
+        width: 80px;
+        height: 110px;
+        top: 5%;
+        right: 3%;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .btn-modern {
+        width: 100%;
+        padding: 0.6rem 1.2rem;
+    }
+}
+
+/* ===========================
+   SCROLLBAR STYLING
+   =========================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--library-primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--library-dark);
+}
